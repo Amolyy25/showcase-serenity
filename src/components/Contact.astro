@@ -1,0 +1,93 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="section bg-sand">
+  <div class="shell contact-grid">
+    <div class="contact-aside">
+      <span class="eyebrow">On en parle ?</span>
+      <h2>Premier pas, sans engagement.</h2>
+      <p>
+        Une question, un objectif en tête ? Écrivez-moi. Le plus rapide reste WhatsApp —
+        je réponds en général dans la journée.
+      </p>
+      <div class="contact-direct">
+        <a href={`tel:${site.phone}`}><i class="fas fa-phone" aria-hidden="true"></i> {site.phoneDisplay}</a>
+        <a href={`mailto:${site.email}`}><i class="fas fa-envelope" aria-hidden="true"></i> {site.email}</a>
+        <span class="contact-zone"><i class="fas fa-location-dot" aria-hidden="true"></i> Pélussin · rayon 25 km</span>
+      </div>
+    </div>
+
+    <div class="contact-main">
+      <a href={site.whatsapp} target="_blank" rel="noopener" class="whatsapp-btn">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> Discuter sur WhatsApp
+      </a>
+
+      <div class="form-or"><span>ou via le formulaire</span></div>
+
+      <form id="contactForm" class="contact-form" action={site.formspree} method="POST">
+        <input type="text" id="name" name="name" placeholder="Votre nom" required />
+        <input type="email" id="email" name="email" placeholder="Votre e-mail" required />
+        <textarea id="message" name="message" placeholder="Votre objectif, vos disponibilités…" required></textarea>
+        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="notification" class="notification">
+  <div class="notification-content"><span id="notification-message"></span></div>
+  <button class="notification-close" aria-label="Fermer">&times;</button>
+</div>
+
+<script>
+  function showNotification(message: string, type: string, duration = 4000) {
+    const notification = document.getElementById('notification');
+    const msg = document.getElementById('notification-message');
+    if (!notification || !msg) return;
+    notification.className = 'notification';
+    notification.classList.add(type);
+    msg.textContent = message;
+    setTimeout(() => notification.classList.add('show'), 10);
+    if (duration) setTimeout(() => notification.classList.remove('show'), duration);
+  }
+
+  document
+    .querySelector('.notification-close')
+    ?.addEventListener('click', () =>
+      document.getElementById('notification')?.classList.remove('show')
+    );
+
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button') as HTMLButtonElement;
+    const originalText = button.textContent;
+    button.textContent = 'Envoi en cours…';
+    button.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        showNotification('Message envoyé. À très vite !', 'success');
+        // @ts-ignore — posthog injecté globalement
+        if (window.posthog) posthog.capture('contact_submitted', { method: 'form', page: location.pathname });
+        form.reset();
+      } else {
+        showNotification('Erreur : ' + (data.error || "échec de l'envoi"), 'error');
+      }
+    } catch (error) {
+      showNotification("Envoi impossible pour le moment. Réessayez ou passez par WhatsApp.", 'error');
+      console.error('Erreur:', error);
+    } finally {
+      button.textContent = originalText;
+      button.disabled = false;
+    }
+  });
+</script>

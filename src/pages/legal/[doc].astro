@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { legalDocs } from '../../data/legal';
+
+export function getStaticPaths() {
+  return legalDocs.map((doc) => ({ params: { doc: doc.slug }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+---
+
+<Layout title={doc.metaTitle} description={doc.metaDescription} path={`/legal/${doc.slug}`}>
+  <Header current="/legal" />
+
+  <main>
+    <section class="page-hero legal-hero">
+      <div class="shell">
+        <span class="eyebrow page-hero-eyebrow">Informations légales</span>
+        <h1>{doc.title}</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell legal-body">
+        {doc.sections.map((s) => (
+          <article class="legal-item">
+            <h2>{s.heading}</h2>
+            <p>{s.body}</p>
+          </article>
+        ))}
+
+        <div class="legal-nav">
+          {legalDocs.map((d) => (
+            <a href={`/legal/${d.slug}`} class={d.slug === doc.slug ? 'active' : undefined}>{d.title}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .legal-hero { padding-bottom: 3.5rem; }
+  .legal-body { max-width: 760px; }
+  .legal-item {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .legal-item:first-child { padding-top: 0; }
+  .legal-item h2 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .legal-item p { color: var(--ink); opacity: 0.85; }
+
+  .legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2.6rem;
+  }
+  .legal-nav a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--forest);
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 100px;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .legal-nav a:hover { border-color: var(--clay); color: var(--clay); }
+  .legal-nav a.active { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+</style>

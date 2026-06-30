@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { heroBenefits, site } from '../data/site';
+import heroImg from '../assets/image/perso-pelussin-coach-sportif.jpeg';
+---
+
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow hero-eyebrow">Coach sportif à domicile · Pilat</span>
+
+      <h1>Le sport vient <em>à vous</em>.</h1>
+
+      <p class="hero-lead">
+        Perdre du poids, vous muscler, vous sentir mieux — sans salle, sans déplacement.
+        Votre entraînement s'adapte à votre quotidien, et non l'inverse.
+      </p>
+
+      <ul class="hero-benefits">
+        {heroBenefits.map((b) => (
+          <li><i class={`fas ${b.icon}`} aria-hidden="true"></i> {b.text}</li>
+        ))}
+      </ul>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/contact">
+          Réserver mon bilan offert <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+        </a>
+      </div>
+
+      <p class="hero-note">*Selon vos objectifs et votre point de départ.</p>
+    </div>
+
+    <figure class="hero-figure">
+      <Image
+        src={heroImg}
+        alt="Séance de coaching sportif à domicile à Pélussin"
+        widths={[440, 600, 900]}
+        sizes="(max-width: 980px) 90vw, 440px"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-offer">
+        <span class="offer-tag">Offre de bienvenue</span>
+        <span class="offer-title">Bilan + 1ᵉʳ séance</span>
+        <span class="offer-desc">offerts, à domicile.</span>
+      </div>
+    </figure>
+  </div>
+</section>

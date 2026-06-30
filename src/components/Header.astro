@@ -1,0 +1,49 @@
+---
+import { site, nav } from '../data/site';
+
+interface Props {
+  /** Chemin de la page courante, pour l'état actif du menu (ex: "/services") */
+  current?: string;
+}
+const { current = '/' } = Astro.props;
+---
+
+<header class="site-header">
+  <nav>
+    <a href="/" class="logo-title">{site.name}</a>
+
+    <button class="mobile-menu-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links">
+      {nav.map((item) => (
+        <li><a href={item.href} class={item.href === current ? 'active' : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('.mobile-menu-toggle');
+  const links = document.querySelector('.nav-links');
+
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle?.addEventListener('click', () => {
+    const open = links?.classList.toggle('active');
+    toggle.classList.toggle('active', open);
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(!!open));
+  });
+  links?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      links.classList.remove('active');
+      toggle?.classList.remove('active');
+      document.body.classList.remove('menu-open');
+    })
+  );
+</script>

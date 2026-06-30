@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { certifications } from '../data/site';
+import coachImg from '../assets/image/coach-sportif5.jpeg';
+---
+
+<section id="apropos" class="section">
+  <div class="shell coach">
+    <figure class="coach-figure reveal">
+      <Image src={coachImg} alt="Jolan Cleyet, coach sportif" widths={[420, 560, 840]} sizes="(max-width: 980px) 92vw, 420px" loading="lazy" />
+      <div class="coach-stat">
+        <strong>15</strong>
+        <span>ans d'expérience</span>
+      </div>
+    </figure>
+
+    <div class="coach-text">
+      <span class="eyebrow">Le coach</span>
+      <h2>Mon engagement au service de votre réussite.</h2>
+      <p>
+        Coach sportif diplômé (CQP), j'accompagne depuis 15 ans des personnes de tous niveaux
+        chez elles. Vous souhaitez perdre du poids, vous muscler ou simplement vous sentir mieux ?
+        Je vous guide pas à pas, à votre rythme.
+      </p>
+      <ul class="checklist">
+        {certifications.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

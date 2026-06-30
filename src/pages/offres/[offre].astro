@@ -1,0 +1,270 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../data/site';
+import { offres, espritValues } from '../../data/offres';
+
+export function getStaticPaths() {
+  return offres.map((offre) => ({ params: { offre: offre.slug }, props: { offre } }));
+}
+
+const { offre } = Astro.props;
+const contactHref = `/contact?sujet=${offre.ctaSubject}&duree=${offre.ctaDuree}`;
+const waText = encodeURIComponent(`Bonjour, je suis intéressé(e) par l'offre ${offre.title}`);
+const waHref = `${site.whatsapp}?text=${waText}`;
+---
+
+<Layout title={offre.metaTitle} description={offre.metaDescription} path={`/offres/${offre.slug}`} image={`${site.url}${offre.heroImage}`}>
+  <Header current="/services" />
+
+  <main>
+    <!-- Hero -->
+    <section class="offre-hero" style={`background-image: linear-gradient(to bottom, rgba(47,69,56,0.86) 65%, rgba(47,69,56,0.96) 100%), url('${offre.heroImage}');`}>
+      <div class="shell">
+        <span class="eyebrow page-hero-eyebrow">Expérience signature Serenity</span>
+        <h1>{offre.title}</h1>
+        <p class="offre-subtitle">{offre.subtitle}</p>
+        <ul class="offre-stats">
+          {offre.heroStats.map((s) => (
+            <li><i class={`fas ${s.icon}`} aria-hidden="true"></i> {s.label}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="section">
+      <div class="shell offre-intro">
+        <span class="offre-intro-icon"><i class="fas fa-spa" aria-hidden="true"></i></span>
+        <h2>{offre.introTitle}</h2>
+        <p>{offre.introText}</p>
+      </div>
+    </section>
+
+    <!-- Ce qui vous attend -->
+    <section class="section bg-sand">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">Votre expérience signature</span>
+          <h2>Ce qui vous attend.</h2>
+        </div>
+        <div class="exp-grid">
+          {offre.experience.map((e) => (
+            <article class="exp-card reveal">
+              <span class="exp-icon"><i class={`fas ${e.icon}`} aria-hidden="true"></i></span>
+              <h3>{e.title}</h3>
+              <ul class="checklist">{e.features.map((f) => <li>{f}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        {offre.betweenSessionsText && (
+          <div class="exp-note reveal">
+            <i class="fas fa-comments" aria-hidden="true"></i>
+            <p>{offre.betweenSessionsText}</p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Cadeaux -->
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">Signature exclusive</span>
+          <h2>Vos cadeaux de bienvenue.</h2>
+        </div>
+        <div class:list={['bonus-grid', { single: offre.bonus.length === 1 }]}>
+          {offre.bonus.map((b) => (
+            <article class="bonus-card reveal">
+              <img src={b.image} alt={b.title} loading="lazy" width="360" height="270" />
+              <div class="bonus-body">
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- En images -->
+    <section class="section bg-sand">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">En images</span>
+          <h2>Les moments qui font la différence.</h2>
+        </div>
+        <div class="tiles">
+          {offre.tiles.map((t) => (
+            <figure class="tile reveal">
+              <img src={t.image} alt={t.caption} loading="lazy" width="420" height="520" />
+              <figcaption>{t.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Esprit Serenity -->
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">Valeurs</span>
+          <h2>L'esprit Serenity Fitness.</h2>
+        </div>
+        <div class="esprit-grid">
+          {espritValues.map((v) => (
+            <article class="esprit-card reveal">
+              <span class="esprit-icon"><i class={`fas ${v.icon}`} aria-hidden="true"></i></span>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-sand">
+      <div class="shell faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow">Questions fréquentes</span>
+          <h2>Avant de vous lancer.</h2>
+        </div>
+        <div class="faq-list">
+          {offre.faqs.map((f, i) => (
+            <details class="faq-item" open={i === 0}>
+              <summary>{f.q}<span class="faq-mark" aria-hidden="true"></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+      <div class="shell">
+        <h2>Prêt à commencer ?</h2>
+        <p>Un échange sans engagement pour comprendre vos besoins et voir si {offre.title} est fait pour vous.</p>
+        <div class="cta-band-actions">
+          <a href={contactHref} class="btn btn-primary">Réserver un échange découverte <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a href={waHref} target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-whatsapp" aria-hidden="true"></i> Parler à mon coach</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* Hero avec photo */
+  .offre-hero {
+    background-position: center 30%;
+    background-size: cover;
+    color: var(--cream);
+    text-align: center;
+    padding: 10rem 0 4.5rem;
+    position: relative;
+  }
+  .offre-hero::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 90px;
+    background: linear-gradient(to bottom, transparent, var(--cream));
+  }
+  .offre-hero .shell { position: relative; z-index: 2; }
+  .offre-hero h1 { color: var(--cream); font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 400; margin: 1rem 0 0.8rem; letter-spacing: -0.015em; }
+  .offre-subtitle { max-width: 42ch; margin: 0 auto; font-size: 1.1rem; color: rgba(244, 241, 234, 0.85); }
+  .offre-stats { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
+  .offre-stats li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 100px;
+    background: rgba(244, 241, 234, 0.1);
+    border: 1px solid rgba(244, 241, 234, 0.16);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .offre-stats i { color: var(--clay); }
+
+  /* Intro */
+  .offre-intro { max-width: 720px; text-align: center; }
+  .offre-intro-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--sand); color: var(--clay); font-size: 1.5rem; margin-bottom: 1.4rem;
+  }
+  .offre-intro h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 400; margin-bottom: 1rem; }
+  .offre-intro p { color: var(--ink); opacity: 0.85; font-size: 1.05rem; }
+
+  /* Expérience */
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
+  .exp-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 18px; padding: 2rem 1.8rem; }
+  .exp-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 54px; height: 54px; border-radius: 14px;
+    background: var(--cream); color: var(--clay); font-size: 1.3rem; margin-bottom: 1.1rem;
+  }
+  .exp-card h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; }
+  .exp-note {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-top: 1.6rem; padding: 1.6rem 1.8rem;
+    background: var(--forest); color: var(--cream); border-radius: 16px;
+  }
+  .exp-note i { color: var(--clay); font-size: 1.3rem; margin-top: 0.2rem; }
+  .exp-note p { color: rgba(244, 241, 234, 0.9); }
+
+  /* Bonus */
+  .bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.8rem; max-width: 760px; margin: 0 auto; }
+  .bonus-grid.single { max-width: 380px; }
+  .bonus-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .bonus-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .bonus-body { padding: 1.4rem 1.6rem 1.8rem; }
+  .bonus-body h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .bonus-body p { color: var(--ink); opacity: 0.82; font-size: 0.95rem; }
+
+  /* Tiles */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .tile { position: relative; border-radius: 18px; overflow: hidden; }
+  .tile img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .tile:hover img { transform: scale(1.05); }
+  .tile figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 1.4rem 1.2rem 1rem;
+    background: linear-gradient(to top, rgba(35, 48, 41, 0.85), transparent);
+    color: var(--cream); font-family: var(--display); font-size: 1.1rem;
+  }
+
+  /* Esprit */
+  .esprit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+  .esprit-card { text-align: center; padding: 1rem; }
+  .esprit-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--sage), var(--sage-soft));
+    color: var(--white); font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .esprit-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .esprit-card p { color: var(--ink); opacity: 0.82; font-size: 0.92rem; }
+
+  @media (max-width: 860px) {
+    .tiles { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .esprit-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .esprit-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+</script>

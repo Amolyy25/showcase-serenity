@@ -1,0 +1,180 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, aboutStats, story, values } from '../data/site';
+---
+
+<Layout
+  title="À Propos | Coach Sportif Diplômé | Pélussin et environs"
+  description="Votre coach sportif diplômé CQP à Pélussin et environs (25 km). Parcours, valeurs et philosophie d'accompagnement à domicile."
+  path="/apropos"
+  image={`${site.url}/image/coach-sportif5.jpeg`}
+>
+  <Header current="/apropos" />
+
+  <main>
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="shell">
+        <span class="eyebrow page-hero-eyebrow">Coach sportif diplômé CQP</span>
+        <h1>Votre coach de confiance</h1>
+        <p class="page-hero-lead">
+          Mon parcours, mes valeurs et ma façon de vous accompagner dans votre transformation physique.
+        </p>
+        <div class="about-stats">
+          {aboutStats.map((s) => (
+            <div class="about-stat">
+              <span class="about-stat-num">{s.number}</span>
+              <span class="about-stat-label">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Mon histoire -->
+    <section class="section">
+      <div class="shell story">
+        <figure class="story-figure reveal">
+          <img src="/image/coach-sportif3.jpeg" alt="Jolan Cleyet, coach sportif, à l'entraînement" loading="lazy" width="520" height="650" />
+        </figure>
+        <div class="story-text reveal">
+          <span class="eyebrow">Mon histoire</span>
+          <h2>Du sport à la maison, par conviction.</h2>
+          {story.map((p) => <p>{p}</p>)}
+          <blockquote class="story-quote">« {site.slogan}. »</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mes valeurs -->
+    <section class="section bg-sand">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">Mes valeurs</span>
+          <h2>Ce qui guide chaque séance.</h2>
+        </div>
+        <div class="values-grid">
+          {values.map((v) => (
+            <article class="value-card reveal">
+              <span class="value-icon"><i class={`fas ${v.icon}`} aria-hidden="true"></i></span>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+      <div class="shell">
+        <h2>Prêt à faire le premier pas ?</h2>
+        <p>Bilan et première séance offerts, à domicile, sans engagement.</p>
+        <div class="about-cta-actions">
+          <a href="/contact" class="btn btn-primary">Réserver mon bilan offert <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* Stats dans le hero */
+  .about-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2.4rem;
+  }
+  .about-stat { display: flex; flex-direction: column; }
+  .about-stat-num {
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 500;
+    color: var(--clay);
+    line-height: 1;
+  }
+  .about-stat-label { font-size: 0.82rem; letter-spacing: 0.05em; color: var(--sage-soft); margin-top: 0.4rem; }
+
+  /* Mon histoire */
+  .story { display: grid; grid-template-columns: 0.8fr 1fr; gap: 3.5rem; align-items: start; }
+  .story > * { min-width: 0; }
+  .story-figure img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 18px 18px 180px 180px;
+  }
+  .story-text h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400; margin: 1rem 0 1.2rem; }
+  .story-text p { color: var(--ink); opacity: 0.85; margin-bottom: 1rem; }
+  .story-quote {
+    margin-top: 1.6rem;
+    padding-left: 1.4rem;
+    border-left: 3px solid var(--clay);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--forest);
+    line-height: 1.4;
+  }
+
+  /* Valeurs */
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .value-card {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 2.2rem 1.8rem;
+  }
+  .value-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: var(--sand);
+    color: var(--clay);
+    font-size: 1.35rem;
+    margin-bottom: 1.2rem;
+  }
+  .value-card h3 { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.6rem; }
+  .value-card p { color: var(--ink); opacity: 0.82; font-size: 0.96rem; }
+
+  /* CTA */
+  .about-cta {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--forest) 100%);
+    color: var(--cream);
+    text-align: center;
+    padding: 5rem 0;
+  }
+  .about-cta h2 { color: var(--cream); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400; margin-bottom: 0.8rem; }
+  .about-cta p { color: rgba(244, 241, 234, 0.85); margin-bottom: 1.8rem; }
+  .about-cta-actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+  .about-cta-actions .btn-ghost { color: var(--cream); border-color: rgba(244, 241, 234, 0.35); }
+  .about-cta-actions .btn-ghost:hover { background: var(--cream); color: var(--forest); }
+
+  @media (max-width: 900px) {
+    .story { grid-template-columns: 1fr; gap: 2rem; }
+    .story-figure { max-width: 420px; }
+    .values-grid { grid-template-columns: 1fr; max-width: 460px; }
+    .about-stats { gap: 2rem; }
+  }
+</style>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+</script>

@@ -1,0 +1,58 @@
+---
+import { site } from '../data/site';
+
+const cities = [
+  { label: 'Pélussin (42410)', href: '/villes/pelussin' },
+  { label: 'Vienne (38200)', href: '/villes/vienne' },
+  { label: 'Annonay (07100)', href: '/villes/annonay' },
+];
+
+const legal = [
+  { label: 'Mentions légales', href: '/legal/mentions-legales' },
+  { label: 'Conditions générales', href: '/legal/conditions-generales' },
+  { label: 'Confidentialité', href: '/legal/politique-confidentialite' },
+];
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>{site.name}</h3>
+        <p>Coach sportif à domicile<br />Pélussin · Vienne · Annonay · Condrieu</p>
+        <p>
+          <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Villes</h4>
+        <ul>{cities.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Suivez-nous</h4>
+        <div class="footer-social">
+          <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href={site.social.youtube} target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-zone">
+      <p>Zone d'intervention : rayon 25–30 km autour de Pélussin.</p>
+      <p class="copyright">© 2025 {site.name}. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<a href={site.whatsapp} class="floating-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>

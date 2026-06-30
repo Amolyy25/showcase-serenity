@@ -1,0 +1,294 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, contactMethods, contactInfo, contactSubjects, contactFaqs } from '../data/site';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: contactFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title="Contact Coach Sportif | Pélussin, Vienne, Annonay | Serenity Fitness"
+  description="Contactez votre coach sportif à domicile à Pélussin et environs (25 km) : téléphone, WhatsApp, e-mail. Échange gratuit, réponse rapide."
+  path="/contact"
+  image={`${site.url}/image/coach-sportif-meditation.jpeg`}
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+
+  <Header current="/#contact" />
+
+  <main>
+    <!-- Hero + méthodes -->
+    <section class="page-hero">
+      <div class="shell">
+        <span class="eyebrow page-hero-eyebrow">Échange gratuit · Réponse rapide</span>
+        <h1>Contactez-moi</h1>
+        <p class="page-hero-lead">
+          Un pas de plus vers votre objectif ? Parlons de votre projet. Le plus rapide reste WhatsApp.
+        </p>
+        <div class="methods">
+          {contactMethods.map((m) => (
+            <a class="method" href={m.href} target={m.href.startsWith('http') ? '_blank' : undefined} rel={m.href.startsWith('http') ? 'noopener' : undefined}>
+              <i class={`${m.brand ? 'fab' : 'fas'} ${m.icon}`} aria-hidden="true"></i>
+              <strong>{m.title}</strong>
+              <span>{m.text}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Cartes infos -->
+    <section class="section">
+      <div class="shell">
+        <div class="info-grid">
+          {contactInfo.map((c) => (
+            <article class="info-card reveal">
+              <span class="info-icon"><i class={`fas ${c.icon}`} aria-hidden="true"></i></span>
+              <h3>{c.title}</h3>
+              {c.lines.map((l) => <p>{l}</p>)}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire + image -->
+    <section id="formulaire" class="section bg-sand">
+      <div class="shell form-layout">
+        <div class="form-side">
+          <span class="eyebrow">Envoyez-moi un message</span>
+          <h2>Dites-moi tout.</h2>
+          <a href={site.whatsapp} target="_blank" rel="noopener" class="whatsapp-btn">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Discuter sur WhatsApp
+          </a>
+          <div class="form-or"><span>ou via le formulaire</span></div>
+
+          <form id="contactForm" class="contact-form" action={site.formspree} method="POST">
+            <div class="form-group">
+              <label for="name">Nom complet</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Téléphone <span class="optional">(optionnel)</span></label>
+              <input type="tel" id="phone" name="phone" />
+            </div>
+            <div class="form-group">
+              <label for="subject">Sujet <span class="optional">(optionnel)</span></label>
+              <select id="subject" name="subject">
+                {contactSubjects.map((s) => <option value={s.value}>{s.label}</option>)}
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Envoyer le message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+          </form>
+        </div>
+
+        <figure class="form-figure">
+          <img src="/image/coach-sportif-meditation.jpeg" alt="Séance de coaching, moment de calme" loading="lazy" width="520" height="680" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="shell faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow">Questions fréquentes</span>
+          <h2>Avant de me contacter.</h2>
+        </div>
+        <div class="faq-list">
+          {contactFaqs.map((f, i) => (
+            <details class="faq-item" open={i === 0}>
+              <summary>{f.q}<span class="faq-mark" aria-hidden="true"></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <div id="notification" class="notification">
+    <div class="notification-content"><span id="notification-message"></span></div>
+    <button class="notification-close" aria-label="Fermer">&times;</button>
+  </div>
+</Layout>
+
+<style>
+  /* Méthodes de contact dans le hero */
+  .methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 640px;
+    margin: 2.4rem auto 0;
+  }
+  .method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 1.4rem 1rem;
+    border-radius: 14px;
+    background: rgba(244, 241, 234, 0.08);
+    border: 1px solid rgba(244, 241, 234, 0.14);
+    color: var(--cream);
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .method:hover { background: rgba(244, 241, 234, 0.15); transform: translateY(-3px); }
+  .method i { font-size: 1.4rem; color: var(--clay); margin-bottom: 0.3rem; }
+  .method strong { font-size: 0.98rem; }
+  .method span { font-size: 0.84rem; color: var(--sage-soft); }
+
+  /* Cartes infos */
+  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+  .info-card {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 2rem 1.6rem;
+    text-align: center;
+  }
+  .info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--sand);
+    color: var(--clay);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .info-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .info-card p { font-size: 0.92rem; color: var(--ink); opacity: 0.8; }
+
+  /* Formulaire + image */
+  .form-layout { display: grid; grid-template-columns: 1fr 0.8fr; gap: 3.5rem; align-items: start; }
+  .form-layout > * { min-width: 0; }
+  .form-side h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400; margin: 1rem 0 1.4rem; }
+  .form-group { display: grid; gap: 0.4rem; }
+  .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--forest); }
+  .form-group .optional { font-weight: 400; color: var(--sage); }
+  .contact-form select {
+    width: 100%;
+    padding: 1rem 1.1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--white);
+  }
+  .contact-form select:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 4px rgba(124, 144, 130, 0.14); }
+  .contact-form button { justify-content: center; }
+  .form-figure { position: sticky; top: 100px; }
+  .form-figure img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 180px 180px 18px 18px;
+  }
+
+  @media (max-width: 900px) {
+    .methods { grid-template-columns: 1fr; max-width: 360px; }
+    .info-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+    .form-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-figure { display: none; }
+  }
+</style>
+
+<script>
+  function showNotification(message: string, type: string, duration = 4000) {
+    const n = document.getElementById('notification');
+    const msg = document.getElementById('notification-message');
+    if (!n || !msg) return;
+    n.className = 'notification';
+    n.classList.add(type);
+    msg.textContent = message;
+    setTimeout(() => n.classList.add('show'), 10);
+    if (duration) setTimeout(() => n.classList.remove('show'), duration);
+  }
+
+  document.querySelector('.notification-close')?.addEventListener('click', () =>
+    document.getElementById('notification')?.classList.remove('show')
+  );
+
+  // Préremplissage depuis les paramètres d'URL (CTA des formules / offres)
+  const params = new URLSearchParams(location.search);
+  const labels: Record<string, string> = {
+    '1personne': 'un coaching individuel',
+    groupe: 'un coaching en groupe',
+    enligne: 'un coaching en ligne',
+    'croissance-adaptative': "l'offre Croissance Adaptative",
+    'elan-conscient': "l'offre Élan Conscient",
+    'maitrise-authentique': "l'offre Maîtrise Authentique",
+  };
+  const sujet = params.get('sujet');
+  const formule = params.get('formule');
+  if (sujet || formule) {
+    const select = document.getElementById('subject') as HTMLSelectElement | null;
+    if (select && sujet) {
+      const has = Array.from(select.options).some((o) => o.value === sujet);
+      select.value = has ? sujet : 'reservation';
+    }
+    const msg = document.getElementById('message') as HTMLTextAreaElement | null;
+    if (msg && !msg.value) {
+      const what = labels[formule || ''] || labels[sujet || ''] || 'une séance de coaching à domicile';
+      msg.value = `Bonjour, je souhaite réserver ${what}. Merci de me recontacter.`;
+    }
+    document.getElementById('formulaire')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button') as HTMLButtonElement;
+    const original = button.innerHTML;
+    button.textContent = 'Envoi en cours…';
+    button.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const data = await res.json();
+      if (res.ok) {
+        showNotification('Message envoyé. À très vite !', 'success');
+        // @ts-ignore
+        if (window.posthog) posthog.capture('contact_submitted', { method: 'form', page: location.pathname });
+        form.reset();
+      } else {
+        showNotification('Erreur : ' + (data.error || "échec de l'envoi"), 'error');
+      }
+    } catch (err) {
+      showNotification('Envoi impossible. Réessayez ou passez par WhatsApp.', 'error');
+      console.error(err);
+    } finally {
+      button.innerHTML = original;
+      button.disabled = false;
+    }
+  });
+
+  // Révélation
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+</script>

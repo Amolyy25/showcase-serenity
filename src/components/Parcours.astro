@@ -1,0 +1,23 @@
+---
+import { parcours } from '../data/site';
+---
+
+<section id="parcours" class="section">
+  <div class="shell">
+    <div class="section-head">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2>Un accompagnement simple, du premier appel aux résultats.</h2>
+      <p>Pas de matériel à acheter, pas de salle à rejoindre. On avance étape par étape.</p>
+    </div>
+
+    <div class="parcours-grid">
+      {parcours.map((step) => (
+        <article class="parcours-step reveal">
+          <span class="parcours-num">{step.num}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

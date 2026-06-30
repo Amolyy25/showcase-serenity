@@ -1,0 +1,59 @@
+# ===============================================
+#  Serenity Fitness — Apache (o2switch)
+# ===============================================
+
+RewriteEngine On
+
+# --- Forcer HTTPS ---
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Forcer le domaine sans www (canonique) ---
+RewriteCond %{HTTP_HOST} ^www\.serenityfitness\.fr [NC]
+RewriteRule ^ https://serenityfitness.fr%{REQUEST_URI} [L,R=301]
+
+# ===============================================
+#  Redirections 301 — anciennes URLs -> nouvelles
+#  (préserve le référencement de l'ancien site)
+# ===============================================
+RedirectMatch 301 ^/index\.html$ https://serenityfitness.fr/
+RedirectMatch 301 ^/html/services\.html$ https://serenityfitness.fr/services/
+RedirectMatch 301 ^/html/apropos\.html$ https://serenityfitness.fr/apropos/
+RedirectMatch 301 ^/html/contact\.html$ https://serenityfitness.fr/contact/
+RedirectMatch 301 ^/html/offre-elan-conscient\.html$ https://serenityfitness.fr/offres/elan-conscient/
+RedirectMatch 301 ^/html/offre-croissance-adaptative\.html$ https://serenityfitness.fr/offres/croissance-adaptative/
+RedirectMatch 301 ^/html/offre-maitrise-authentique\.html$ https://serenityfitness.fr/offres/maitrise-authentique/
+RedirectMatch 301 ^/html/pelussin/?$ https://serenityfitness.fr/villes/pelussin/
+RedirectMatch 301 ^/html/vienne/?$ https://serenityfitness.fr/villes/vienne/
+RedirectMatch 301 ^/html/annonay/?$ https://serenityfitness.fr/villes/annonay/
+RedirectMatch 301 ^/html/mentions-legales\.html$ https://serenityfitness.fr/legal/mentions-legales/
+RedirectMatch 301 ^/html/conditions-generales\.html$ https://serenityfitness.fr/legal/conditions-generales/
+RedirectMatch 301 ^/html/politique-confidentialite\.html$ https://serenityfitness.fr/legal/politique-confidentialite/
+
+# ===============================================
+#  Cache navigateur
+# ===============================================
+<IfModule mod_headers.c>
+    # HTML : pas de cache (toujours la dernière version)
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    # Assets hashés par Astro (/_astro/) : cache long et immuable
+    <FilesMatch "\.(css|js|woff2?)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    # Images : cache 30 jours
+    <FilesMatch "\.(jpg|jpeg|png|gif|ico|svg|webp)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+# ===============================================
+#  Compression
+# ===============================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Page 404 personnalisée
+ErrorDocument 404 /404.html

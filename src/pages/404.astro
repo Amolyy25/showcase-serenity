@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<Layout title="Page introuvable | Serenity Fitness" description="Cette page n'existe pas ou a été déplacée." path="/404">
+  <Header current="/" />
+
+  <main>
+    <section class="page-hero notfound">
+      <div class="shell">
+        <span class="eyebrow page-hero-eyebrow">Erreur 404</span>
+        <h1>Cette page a pris sa séance ailleurs.</h1>
+        <p class="page-hero-lead">La page que vous cherchez n'existe pas ou a été déplacée.</p>
+        <div class="notfound-actions">
+          <a href="/" class="btn btn-primary">Retour à l'accueil <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .notfound { padding-bottom: 6rem; }
+  .notfound::after { display: none; }
+  .notfound-actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .notfound-actions .btn-ghost { color: var(--cream); border-color: rgba(244, 241, 234, 0.35); }
+  .notfound-actions .btn-ghost:hover { background: var(--cream); color: var(--forest); }
+</style>

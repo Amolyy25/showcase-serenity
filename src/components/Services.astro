@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { services } from '../data/site';
+import { asset } from '../lib/images';
+---
+
+<section id="services" class="section bg-sand">
+  <div class="shell">
+    <div class="section-head">
+      <span class="eyebrow">Les formules</span>
+      <h2>Trois façons de s'entraîner avec moi.</h2>
+    </div>
+
+    <div class="formules-grid">
+      {services.map((s) => (
+        <article class="formule reveal">
+          <div class="formule-media">
+            <Image src={asset(s.image)!} alt={s.alt} widths={[360, 460, 640]} sizes="(max-width: 980px) 92vw, 380px" loading="lazy" />
+          </div>
+          <div class="formule-body">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <a href="/services" class="formule-link">
+              En savoir plus <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
