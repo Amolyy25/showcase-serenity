@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -60,7 +61,7 @@ const faqSchema = {
           à votre quotidien. Matériel fourni, déplacement inclus dans un rayon de 25 km.
         </p>
         <p class="page-hero-diploma">
-          <i class="fas fa-certificate" aria-hidden="true"></i> Diplômé CQP Instructeur Fitness · 15 ans d'expérience
+          <Icon name="fa-certificate" /> Diplômé CQP Instructeur Fitness · 15 ans d'expérience
         </p>
       </div>
     </section>
@@ -84,7 +85,7 @@ const faqSchema = {
                 <ul class="checklist">
                   {s.features.map((f) => <li>{f}</li>)}
                 </ul>
-                <a href={s.cta.href} class="btn btn-primary">{s.cta.label} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <a href={s.cta.href} class="btn btn-primary">{s.cta.label} <Icon name="fa-arrow-right" /></a>
               </div>
             </article>
           ))}
@@ -105,7 +106,7 @@ const faqSchema = {
           {signatureOffers.map((o) => (
             <article class:list={['offer-card reveal', { featured: o.featured }]}>
               {o.featured && (
-                <div class="offer-flag"><i class="fas fa-crown" aria-hidden="true"></i> Recommandé</div>
+                <div class="offer-flag"><Icon name="fa-crown" /> Recommandé</div>
               )}
               <header class="offer-head">
                 <h3>{o.name}</h3>
@@ -133,7 +134,7 @@ const faqSchema = {
         <div class="comp-grid">
           {competences.map((c) => (
             <article class="comp-card reveal">
-              <span class="comp-icon"><i class={`fas ${c.icon}`} aria-hidden="true"></i></span>
+              <span class="comp-icon"><Icon name={c.icon} /></span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
             </article>
@@ -162,7 +163,7 @@ const faqSchema = {
         <div class="faq-cta">
           <p>Une autre question ?</p>
           <a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-primary">
-            <i class="fab fa-whatsapp" aria-hidden="true"></i> Écrivez-moi sur WhatsApp
+            <Icon name="fa-whatsapp" brand /> Écrivez-moi sur WhatsApp
           </a>
         </div>
       </div>

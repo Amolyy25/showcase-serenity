@@ -1,0 +1,46 @@
+---
+/**
+ * Icône SVG inline (remplace Font Awesome via CDN).
+ * Les SVG sources vivent dans src/assets/icons/{solid,brands}.
+ * Inlinés au build : zéro requête réseau, zéro police, zéro blocage du rendu.
+ */
+interface Props {
+  /** Nom de l'icône, avec ou sans préfixe « fa- » (ex: "fa-heart" ou "heart"). */
+  name: string;
+  /** true => jeu « brands » (réseaux sociaux), sinon « solid ». */
+  brand?: boolean;
+  /** Classes CSS additionnelles passées au <svg>. */
+  class?: string;
+}
+
+const { name, brand = false, class: cls } = Astro.props;
+
+const solid = import.meta.glob('../assets/icons/solid/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const brands = import.meta.glob('../assets/icons/brands/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const key = name.replace(/^fa-/, '');
+const set = brand ? brands : solid;
+const entry = Object.entries(set).find(([p]) => p.endsWith(`/${key}.svg`));
+
+if (!entry) {
+  throw new Error(`Icon "${name}" introuvable dans ${brand ? 'brands' : 'solid'}`);
+}
+
+let svg = entry[1]
+  // retire le commentaire de licence FA
+  .replace(/<!--[\s\S]*?-->/g, '')
+  // injecte aria-hidden + classes sur la balise <svg> ouvrante
+  .replace(
+    /<svg /,
+    `<svg aria-hidden="true" focusable="false" class="fa-icon${cls ? ` ${cls}` : ''}" `
+  );
+---
+<Fragment set:html={svg} />

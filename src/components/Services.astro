@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
 import { services } from '../data/site';
 import { asset } from '../lib/images';
@@ -21,7 +22,7 @@ import { asset } from '../lib/images';
             <h3>{s.title}</h3>
             <p>{s.text}</p>
             <a href="/services" class="formule-link">
-              En savoir plus <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              En savoir plus <Icon name="fa-arrow-right" />
             </a>
           </div>
         </article>

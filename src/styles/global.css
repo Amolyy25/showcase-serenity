@@ -28,6 +28,16 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* Icônes SVG inline (remplacent Font Awesome) : se dimensionnent sur la
+   taille de police courante et héritent de la couleur via currentColor. */
+.fa-icon {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -243,7 +253,7 @@ body.menu-open { overflow: hidden; }
   font-size: 0.92rem;
   color: rgba(244, 241, 234, 0.9);
 }
-.hero-benefits i { color: var(--clay); }
+.hero-benefits svg { color: var(--clay); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
 .hero-cta .btn-ghost { color: var(--cream); border-color: rgba(244, 241, 234, 0.3); }
 .hero-cta .btn-ghost:hover { background: var(--cream); color: var(--forest); }
@@ -345,7 +355,7 @@ section[id] { scroll-margin-top: 80px; }
   letter-spacing: 0.04em;
   color: var(--sage-soft);
 }
-.page-hero-diploma i { color: var(--clay); margin-right: 0.4rem; }
+.page-hero-diploma svg { color: var(--clay); margin-right: 0.4rem; }
 
 /* ============================================================
    FAQ (accordéon natif) — partagé Services / Contact
@@ -532,7 +542,7 @@ section[id] { scroll-margin-top: 80px; }
   color: var(--cream);
 }
 .avis-meta { display: inline-flex; align-items: center; gap: 0.8rem; font-size: 0.92rem; }
-.avis-meta .fab { color: var(--cream); opacity: 0.75; }
+.avis-meta svg { color: var(--cream); opacity: 0.75; }
 .avis-meta .name { font-weight: 600; }
 .avis-meta .sep { opacity: 0.4; }
 .avis-meta .date { opacity: 0.7; }
@@ -565,7 +575,7 @@ section[id] { scroll-margin-top: 80px; }
 .contact-direct { display: grid; gap: 0.9rem; margin-top: 1.6rem; }
 .contact-direct a,
 .contact-direct .contact-zone { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--forest); font-weight: 500; }
-.contact-direct i { color: var(--clay); width: 1.2rem; text-align: center; }
+.contact-direct svg { color: var(--clay); }
 
 .whatsapp-btn {
   display: inline-flex;
@@ -582,7 +592,7 @@ section[id] { scroll-margin-top: 80px; }
   transition: background 0.25s ease, transform 0.25s ease;
 }
 .whatsapp-btn:hover { background: #1da851; transform: translateY(-2px); }
-.whatsapp-btn i { font-size: 1.2rem; }
+.whatsapp-btn svg { font-size: 1.2rem; }
 
 .form-or { display: flex; align-items: center; gap: 1rem; color: var(--sage); font-size: 0.82rem; margin: 1.4rem 0; }
 .form-or::before, .form-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
