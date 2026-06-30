@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 const SITE = 'https://serenityfitness.fr';
 
 // Pondération SEO par type de page (reprend les priorités de l'ancien site)
+/** @param {string} url */
 function weightFor(url) {
   const path = url.replace(SITE, '').replace(/\/$/, '') || '/';
   if (path === '/') return { priority: 1.0, changefreq: 'weekly' };
@@ -23,7 +24,7 @@ export default defineConfig({
     sitemap({
       serialize(item) {
         const { priority, changefreq } = weightFor(item.url);
-        return { ...item, priority, changefreq };
+        return /** @type {typeof item} */ ({ ...item, priority, changefreq });
       },
     }),
   ],
