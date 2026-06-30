@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
 import { site, contactMethods, contactInfo, contactSubjects, contactFaqs } from '../data/site';
 
 const faqSchema = {
@@ -37,7 +38,7 @@ const faqSchema = {
         <div class="methods">
           {contactMethods.map((m) => (
             <a class="method" href={m.href} target={m.href.startsWith('http') ? '_blank' : undefined} rel={m.href.startsWith('http') ? 'noopener' : undefined}>
-              <i class={`${m.brand ? 'fab' : 'fas'} ${m.icon}`} aria-hidden="true"></i>
+              <Icon name={m.icon} brand={'brand' in m && m.brand} />
               <strong>{m.title}</strong>
               <span>{m.text}</span>
             </a>
@@ -52,7 +53,7 @@ const faqSchema = {
         <div class="info-grid">
           {contactInfo.map((c) => (
             <article class="info-card reveal">
-              <span class="info-icon"><i class={`fas ${c.icon}`} aria-hidden="true"></i></span>
+              <span class="info-icon"><Icon name={c.icon} /></span>
               <h3>{c.title}</h3>
               {c.lines.map((l) => <p>{l}</p>)}
             </article>
@@ -68,7 +69,7 @@ const faqSchema = {
           <span class="eyebrow">Envoyez-moi un message</span>
           <h2>Dites-moi tout.</h2>
           <a href={site.whatsapp} target="_blank" rel="noopener" class="whatsapp-btn">
-            <i class="fab fa-whatsapp" aria-hidden="true"></i> Discuter sur WhatsApp
+            <Icon name="fa-whatsapp" brand /> Discuter sur WhatsApp
           </a>
           <div class="form-or"><span>ou via le formulaire</span></div>
 
@@ -95,7 +96,7 @@ const faqSchema = {
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="5" required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Envoyer le message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+            <button type="submit" class="btn btn-primary">Envoyer le message <Icon name="fa-paper-plane" /></button>
           </form>
         </div>
 
@@ -155,7 +156,7 @@ const faqSchema = {
     transition: background 0.25s ease, transform 0.25s ease;
   }
   .method:hover { background: rgba(244, 241, 234, 0.15); transform: translateY(-3px); }
-  .method i { font-size: 1.4rem; color: var(--clay); margin-bottom: 0.3rem; }
+  .method svg { font-size: 1.4rem; color: var(--clay); margin-bottom: 0.3rem; }
   .method strong { font-size: 0.98rem; }
   .method span { font-size: 0.84rem; color: var(--sage-soft); }
 

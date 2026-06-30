@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -27,7 +28,7 @@ const waHref = `${site.whatsapp}?text=${waText}`;
         <p class="offre-subtitle">{offre.subtitle}</p>
         <ul class="offre-stats">
           {offre.heroStats.map((s) => (
-            <li><i class={`fas ${s.icon}`} aria-hidden="true"></i> {s.label}</li>
+            <li><Icon name={s.icon} /> {s.label}</li>
           ))}
         </ul>
       </div>
@@ -36,7 +37,7 @@ const waHref = `${site.whatsapp}?text=${waText}`;
     <!-- Intro -->
     <section class="section">
       <div class="shell offre-intro">
-        <span class="offre-intro-icon"><i class="fas fa-spa" aria-hidden="true"></i></span>
+        <span class="offre-intro-icon"><Icon name="fa-spa" /></span>
         <h2>{offre.introTitle}</h2>
         <p>{offre.introText}</p>
       </div>
@@ -52,7 +53,7 @@ const waHref = `${site.whatsapp}?text=${waText}`;
         <div class="exp-grid">
           {offre.experience.map((e) => (
             <article class="exp-card reveal">
-              <span class="exp-icon"><i class={`fas ${e.icon}`} aria-hidden="true"></i></span>
+              <span class="exp-icon"><Icon name={e.icon} /></span>
               <h3>{e.title}</h3>
               <ul class="checklist">{e.features.map((f) => <li>{f}</li>)}</ul>
             </article>
@@ -60,7 +61,7 @@ const waHref = `${site.whatsapp}?text=${waText}`;
         </div>
         {offre.betweenSessionsText && (
           <div class="exp-note reveal">
-            <i class="fas fa-comments" aria-hidden="true"></i>
+            <Icon name="fa-comments" />
             <p>{offre.betweenSessionsText}</p>
           </div>
         )}
@@ -116,7 +117,7 @@ const waHref = `${site.whatsapp}?text=${waText}`;
         <div class="esprit-grid">
           {espritValues.map((v) => (
             <article class="esprit-card reveal">
-              <span class="esprit-icon"><i class={`fas ${v.icon}`} aria-hidden="true"></i></span>
+              <span class="esprit-icon"><Icon name={v.icon} /></span>
               <h3>{v.title}</h3>
               <p>{v.text}</p>
             </article>
@@ -149,8 +150,8 @@ const waHref = `${site.whatsapp}?text=${waText}`;
         <h2>Prêt à commencer ?</h2>
         <p>Un échange sans engagement pour comprendre vos besoins et voir si {offre.title} est fait pour vous.</p>
         <div class="cta-band-actions">
-          <a href={contactHref} class="btn btn-primary">Réserver un échange découverte <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-          <a href={waHref} target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-whatsapp" aria-hidden="true"></i> Parler à mon coach</a>
+          <a href={contactHref} class="btn btn-primary">Réserver un échange découverte <Icon name="fa-arrow-right" /></a>
+          <a href={waHref} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="fa-whatsapp" brand /> Parler à mon coach</a>
         </div>
       </div>
     </section>

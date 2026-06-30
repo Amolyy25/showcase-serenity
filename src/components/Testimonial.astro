@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { featuredReview } from '../data/site';
 const stars = '★'.repeat(featuredReview.rating);
 ---
@@ -8,7 +9,7 @@ const stars = '★'.repeat(featuredReview.rating);
     <div class="stars" aria-label={`${featuredReview.rating} sur 5`}>{stars}</div>
     <blockquote>« {featuredReview.text} »</blockquote>
     <p class="avis-meta">
-      <i class="fab fa-google" aria-hidden="true"></i>
+      <Icon name="fa-google" brand />
       <span class="name">{featuredReview.author}</span>
       <span class="sep">·</span>
       <span class="date">{featuredReview.date}</span>
