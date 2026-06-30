@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
 import { heroBenefits, site } from '../data/site';
 import heroImg from '../assets/image/perso-pelussin-coach-sportif.jpeg';
@@ -18,16 +19,16 @@ import heroImg from '../assets/image/perso-pelussin-coach-sportif.jpeg';
 
       <ul class="hero-benefits">
         {heroBenefits.map((b) => (
-          <li><i class={`fas ${b.icon}`} aria-hidden="true"></i> {b.text}</li>
+          <li><Icon name={b.icon} /> {b.text}</li>
         ))}
       </ul>
 
       <div class="hero-cta">
         <a class="btn btn-primary" href="/contact">
-          Réserver mon bilan offert <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          Réserver mon bilan offert <Icon name="fa-arrow-right" />
         </a>
         <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">
-          <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+          <Icon name="fa-whatsapp" brand /> WhatsApp
         </a>
       </div>
 
@@ -40,6 +41,7 @@ import heroImg from '../assets/image/perso-pelussin-coach-sportif.jpeg';
         alt="Séance de coaching sportif à domicile à Pélussin"
         widths={[440, 600, 900]}
         sizes="(max-width: 980px) 90vw, 440px"
+        quality={62}
         loading="eager"
         fetchpriority="high"
       />

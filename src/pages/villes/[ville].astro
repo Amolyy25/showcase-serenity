@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -28,7 +29,7 @@ const stars = '★'.repeat(5);
 
         <ul class="city-benefits">
           {heroBenefits.map((b) => (
-            <li><i class={`fas ${b.icon}`} aria-hidden="true"></i> {b.text}</li>
+            <li><Icon name={b.icon} /> {b.text}</li>
           ))}
         </ul>
 
@@ -37,7 +38,7 @@ const stars = '★'.repeat(5);
         </div>
 
         <div class="city-cta">
-          <a class="btn btn-primary" href={contactHref}>Je veux en profiter <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn-primary" href={contactHref}>Je veux en profiter <Icon name="fa-arrow-right" /></a>
         </div>
       </div>
     </section>
@@ -57,7 +58,7 @@ const stars = '★'.repeat(5);
               <div class="formule-body">
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-                <a href="/services" class="formule-link">Voir les formules <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <a href="/services" class="formule-link">Voir les formules <Icon name="fa-arrow-right" /></a>
               </div>
             </article>
           ))}
@@ -71,7 +72,7 @@ const stars = '★'.repeat(5);
         <div class="stars" aria-label="5 sur 5">{stars}</div>
         <blockquote>« {ville.testimonial.text} »</blockquote>
         <p class="avis-meta">
-          <i class="fab fa-google" aria-hidden="true"></i>
+          <Icon name="fa-google" brand />
           <span class="name">{ville.testimonial.author}</span>
           <span class="sep">·</span>
           <span class="date">{ville.testimonial.date}</span>
@@ -106,8 +107,8 @@ const stars = '★'.repeat(5);
         <h2>Prêt à commencer à {ville.name} ?</h2>
         <p>Bilan et première séance offerts, à domicile, sans engagement.</p>
         <div class="cta-band-actions">
-          <a href={contactHref} class="btn btn-primary">{ville.ctaLabel} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-          <a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <a href={contactHref} class="btn btn-primary">{ville.ctaLabel} <Icon name="fa-arrow-right" /></a>
+          <a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="fa-whatsapp" brand /> WhatsApp</a>
         </div>
       </div>
     </section>

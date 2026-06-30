@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -58,7 +59,7 @@ import { site, aboutStats, story, values } from '../data/site';
         <div class="values-grid">
           {values.map((v) => (
             <article class="value-card reveal">
-              <span class="value-icon"><i class={`fas ${v.icon}`} aria-hidden="true"></i></span>
+              <span class="value-icon"><Icon name={v.icon} /></span>
               <h3>{v.title}</h3>
               <p>{v.text}</p>
             </article>
@@ -73,8 +74,8 @@ import { site, aboutStats, story, values } from '../data/site';
         <h2>Prêt à faire le premier pas ?</h2>
         <p>Bilan et première séance offerts, à domicile, sans engagement.</p>
         <div class="about-cta-actions">
-          <a href="/contact" class="btn btn-primary">Réserver mon bilan offert <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-          <a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <a href="/contact" class="btn btn-primary">Réserver mon bilan offert <Icon name="fa-arrow-right" /></a>
+          <a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="fa-whatsapp" brand /> WhatsApp</a>
         </div>
       </div>
     </section>
